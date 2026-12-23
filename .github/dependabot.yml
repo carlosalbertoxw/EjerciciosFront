@@ -1,0 +1,34 @@
+version: 2
+updates:
+  # Los parches y las versiones menores van juntos en un PR, que se fusiona solo si
+  # la CI pasa (ver ci.yml). Las mayores llegan aparte, para revisarlas a mano.
+  - package-ecosystem: npm
+    directory: /react
+    schedule:
+      interval: monthly
+    groups:
+      menores:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /angular
+    schedule:
+      interval: monthly
+    groups:
+      menores:
+        update-types: [minor, patch]
+      # Las versiones mayores de Angular deben subir juntas (mejor con "ng update").
+      angular:
+        patterns: ['@angular/*']
+        update-types: [major]
+    ignore:
+      # Cada versión de Angular admite solo ciertas versiones de TypeScript:
+      # se sube junto con Angular.
+      - dependency-name: typescript
+        update-types:
+          ['version-update:semver-major', 'version-update:semver-minor']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

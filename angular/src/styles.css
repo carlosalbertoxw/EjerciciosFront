@@ -1,0 +1,326 @@
+/* Estilos globales: se aplican a toda la aplicación (se registran en angular.json → "styles"). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+.cabecera {
+  padding: 0.75rem 1rem;
+  background: #0f172a;
+}
+
+.cabecera a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contenedor {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 1.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: #2563eb;
+}
+
+code {
+  background: #f1f5f9;
+  padding: 0 0.25rem;
+  border-radius: 4px;
+}
+
+pre {
+  background: #f4f4f4;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+.intro,
+.concepto,
+.migas,
+.archivo {
+  color: #555;
+}
+
+.migas,
+.archivo {
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+/* Caja donde se dibuja el ejemplo de cada lección. */
+.demo {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.demo > :first-child {
+  margin-top: 0;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Controles de formulario */
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: #e2e8f0;
+  color: #222;
+}
+
+button.peligro {
+  background: #b91c1c;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  padding: 0;
+}
+
+label {
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.exito {
+  color: #15803d;
+}
+
+.tarjeta {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0;
+}
+
+/* Sistemas administrativos: tablas, ventanas modales y avisos */
+
+/* Si la tabla no cabe (por ejemplo en un móvil), se desplaza solo ella y no toda la página. */
+.tabla-contenedor {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.tabla thead th {
+  background: #f1f5f9;
+  white-space: nowrap;
+}
+
+.tabla tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Los números se alinean a la derecha para poder compararlos de un vistazo. */
+.tabla .numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla .vacio {
+  padding: 1.5rem;
+  text-align: center;
+  color: #555;
+}
+
+.tabla button {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.tabla .acciones {
+  white-space: nowrap;
+}
+
+.tabla .acciones button + button {
+  margin-left: 0.35rem;
+}
+
+/* Botón de una cabecera que ordena la columna: se ve como texto. */
+.tabla button.ordenar {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+}
+
+.insignia {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.insignia.activo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Campos en columnas que se acomodan solas según el ancho disponible. */
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 1rem;
+}
+
+.campos input:not([type='checkbox']),
+.campos select {
+  display: block;
+  width: 100%;
+}
+
+/* Tarjetas con los totales de una pantalla. */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.resumen .tarjeta {
+  margin: 0;
+}
+
+.resumen strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.modal {
+  width: min(480px, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: none;
+  border-radius: 10px;
+}
+
+.modal::backdrop {
+  background: rgb(15 23 42 / 0.5);
+}
+
+.modal h3 {
+  margin-top: 0;
+}
+
+.avisos {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.aviso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 340px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  background: #166534;
+  color: #fff;
+}
+
+.aviso.fallo {
+  background: #991b1b;
+}
+
+.aviso button {
+  padding: 0 0.3rem;
+  background: none;
+}

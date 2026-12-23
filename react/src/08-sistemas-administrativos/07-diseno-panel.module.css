@@ -1,0 +1,67 @@
+/* Diseño del panel con CSS Grid. Cada zona tiene un nombre (grid-area) y
+   grid-template-areas dibuja el plano de la página con esos nombres. */
+.panel {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  grid-template-areas:
+    'menu encabezado'
+    'menu contenido';
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.menu {
+  grid-area: menu;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem;
+  background: #0f172a;
+}
+
+.menu button {
+  background: none;
+  color: #cbd5e1;
+  text-align: left;
+}
+
+.menu button[aria-current='page'] {
+  background: #1e40af;
+  color: #fff;
+}
+
+.encabezado {
+  grid-area: encabezado;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.encabezado h3 {
+  margin: 0;
+}
+
+.contenido {
+  grid-area: contenido;
+  padding: 1rem;
+  /* Sin esto, una tabla ancha estiraría la columna en lugar de desplazarse. */
+  min-width: 0;
+}
+
+/* En pantallas pequeñas solo cambia el plano: el menú pasa arriba. */
+@media (max-width: 600px) {
+  .panel {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'encabezado'
+      'menu'
+      'contenido';
+  }
+
+  .menu {
+    flex-direction: row;
+  }
+}

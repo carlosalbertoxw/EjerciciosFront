@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Un trabajo por proyecto: se ejecutan a la vez y, si uno falla, el otro sigue.
+jobs:
+  react:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: react/package-lock.json
+      - run: npm ci
+      - run: npm run verificar
+      - run: npm run formato:comprobar
+      - run: npm run lint
+      - run: npm test -- --run
+      - run: npm run build
+
+  angular:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: angular
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: angular/package-lock.json
+      - run: npm ci
+      - run: npm run verificar
+      - run: npm run formato:comprobar
+      - run: npm test -- --watch=false
+      - run: npm run build
+
+  # Fusiona solo los PR de Dependabot con cambios de parche o menores, y únicamente
+  # si los dos trabajos anteriores (pruebas y compilación) terminaron bien. Las
+  # versiones mayores se revisan a mano.
+  automerge:
+    needs: [react, angular]
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # En un PR agrupado, update-type es el mayor salto de versión del grupo.
+      - id: metadatos
+        uses: dependabot/fetch-metadata@v3
+      - if: contains(fromJSON('["version-update:semver-patch", "version-update:semver-minor"]'), steps.metadatos.outputs.update-type)
+        # --match-head-commit: solo se fusiona el commit exacto que pasó las pruebas.
+        run: gh pr merge "$PR" --squash --match-head-commit "$COMMIT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
